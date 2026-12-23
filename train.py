@@ -57,7 +57,7 @@ print('Delivered orders:', len(df))
 print(df['is_late'].value_counts())
 print('Late delivery rate:', round(df['is_late'].mean(), 4))
 print(df[date_columns].isnull().sum())
-df['purchase_dayofweek'] = df['order_purchase_timestamp'].dt.dayofweek
+df['purchase_dayofweek'] = df['order_purchase_timestamp'].dt.day_of_week
 
 df['purchase_hour'] = df['order_purchase_timestamp'].dt.hour
 
@@ -373,28 +373,6 @@ df_model = df_model.sort_values(
 print('Modeling dataset:', df_model.shape)
 print('Earliest order:', df_model['order_purchase_timestamp'].min())
 print('Latest order:', df_model['order_purchase_timestamp'].max())
-
-# Chronological data splitting
-
-train_cutoff = pd.Timestamp('2018-03-03 10:08:51')
-val_cutoff = pd.Timestamp('2018-05-26 18:18:03')
-
-df_train = df_model[
-    df_model['order_purchase_timestamp'] < train_cutoff
-].copy()
-
-df_val = df_model[
-    (df_model['order_purchase_timestamp'] >= train_cutoff)
-    & (df_model['order_purchase_timestamp'] < val_cutoff)
-].copy()
-
-df_test = df_model[
-    df_model['order_purchase_timestamp'] >= val_cutoff
-].copy()
-
-print('Training orders:', len(df_train))
-print('Validation orders:', len(df_val))
-print('Test orders:', len(df_test))
 
 # Chronological data splitting
 

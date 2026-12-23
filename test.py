@@ -1,6 +1,10 @@
+import os
 import requests
 
-url = 'http://localhost:9696/predict'
+url = os.getenv(
+    'PREDICT_URL',
+    'http://localhost:9696/predict'
+)
 
 order = {
     'purchase_dayofweek': 2,
