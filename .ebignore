@@ -1,0 +1,11 @@
+.venv/
+.git/
+data/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+*.ipynb
+images/
+.env
+.env.*
+.aws/
